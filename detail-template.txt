@@ -61,7 +61,7 @@
   <svg class="lifelog-detail-stack" viewBox="0 0 720 {{ $H }}" preserveAspectRatio="xMidYMin meet" xmlns="http://www.w3.org/2000/svg">
     {{ $plotW := 676.0 }}{{ $bandH := 64.0 }}{{ $gap := 14.0 }}{{ $y := 8.0 }}
     {{ if $hasPace }}
-      {{ if le $pMax $pMin }}{{ $pMax = add $pMin 1.0 }}{{ end }}
+      {{ if not (gt $pMax $pMin) }}{{ $pMax = add $pMin 1.0 }}{{ end }}
       {{ $pSpan := sub $pMax $pMin }}
       <line x1="44" x2="710" y1="{{ printf "%.1f" (add $y $bandH) }}" y2="{{ printf "%.1f" (add $y $bandH) }}" stroke="var(--color-widget-content-border)" stroke-width="1"/>
       <text x="40" y="{{ printf "%.1f" (add $y 2.0) }}" font-size="11" fill="var(--color-text-subdue)" text-anchor="end">{{ printf "%.2f" $pMin }}</text>
@@ -81,7 +81,7 @@
       {{ $y = add $y (add $bandH $gap) }}
     {{ end }}
     {{ if $hasHR }}
-      {{ if le $hrMax $hrMin }}{{ $hrMax = add $hrMin 1.0 }}{{ end }}
+      {{ if not (gt $hrMax $hrMin) }}{{ $hrMax = add $hrMin 1.0 }}{{ end }}
       {{ $hrSpan := sub $hrMax $hrMin }}
       <line x1="44" x2="710" y1="{{ printf "%.1f" (add $y $bandH) }}" y2="{{ printf "%.1f" (add $y $bandH) }}" stroke="var(--color-widget-content-border)" stroke-width="1"/>
       <text x="40" y="{{ printf "%.1f" (add $y 2.0) }}" font-size="11" fill="var(--color-text-subdue)" text-anchor="end">{{ printf "%.0f" $hrMax }}</text>
@@ -102,7 +102,7 @@
       {{ $y = add $y (add $bandH $gap) }}
     {{ end }}
     {{ if $hasElev }}
-      {{ if le $eMax $eMin }}{{ $eMax = add $eMin 1.0 }}{{ end }}
+      {{ if not (gt $eMax $eMin) }}{{ $eMax = add $eMin 1.0 }}{{ end }}
       {{ $eSpan := sub $eMax $eMin }}
       <line x1="44" x2="710" y1="{{ printf "%.1f" (add $y $bandH) }}" y2="{{ printf "%.1f" (add $y $bandH) }}" stroke="var(--color-widget-content-border)" stroke-width="1"/>
       <text x="40" y="{{ printf "%.1f" (add $y 2.0) }}" font-size="11" fill="var(--color-text-subdue)" text-anchor="end">{{ printf "%.0f" $eMax }}</text>
@@ -141,7 +141,7 @@
       {{ $pr := (index $paces $i).String "" }}{{ if ne $pr "" }}{{ $pop = concat $pop (printf "\n配速 %s 分钟/公里" $pr) }}{{ end }}
       {{ $er := (index $elevs $i).String "" }}{{ if ne $er "" }}{{ $pop = concat $pop (printf "\n海拔 %s m" $er) }}{{ end }}
       {{ $dr := (index $dists $i).String "" }}{{ if ne $dr "" }}{{ $pop = concat $pop (printf "\n距离 %s 公里" $dr) }}{{ end }}
-      <rect x="{{ printf "%.1f" (sub $px 3.0) }}" y="8" width="6" height="{{ $hitH }}" fill="transparent" class="lifelog-detail-hit" data-popover-type="text" data-popover-text="{{ $pop }}" data-popover-position="above" data-popover-show-delay="0"><title>{{ $pop }}</title></rect>
+      <rect x="{{ printf "%.1f" (sub $px 3.0) }}" y="8" width="6" height="{{ $hitH }}" fill="transparent" class="lifelog-detail-hit" data-popover-type="text" data-popover-text="{{ $pop }}" data-popover-position="above" data-popover-show-delay="0"></rect>
     {{ end }}
   </svg>
 {{ else }}
